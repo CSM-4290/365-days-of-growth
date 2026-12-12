@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f4ed">
+<title>365 Days of Growth</title>
+<style>
+:root{--bg:#f6f4ed;--paper:#fffefa;--sage:#718b78;--sage2:#e7eee7;--peach:#f2d8c8;--ink:#28342d;--muted:#7c857e;--line:#e9e8df;--red:#bd6e62;--gold:#c49a52;--shadow:0 12px 32px rgba(50,65,54,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}
+.app{max-width:1180px;margin:auto;padding:22px 22px 50px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:16px;background:var(--sage);color:white;display:grid;place-items:center;font-size:23px}
+h1{font-size:22px;margin:0;letter-spacing:-.5px}.tag{font-size:12px;color:var(--muted);margin-top:3px}
+.profile{display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);padding:7px 12px;border-radius:14px}
+.profile select{border:0;background:transparent;color:var(--ink);font-weight:600;outline:none}
+nav{display:flex;gap:7px;overflow:auto;padding:5px;margin-bottom:20px;background:#eeeee6;border-radius:16px}
+nav button{white-space:nowrap;padding:11px 15px;border-radius:12px;background:transparent;color:var(--muted);font-size:13px;font-weight:650}
+nav button.active{background:var(--paper);color:var(--sage);box-shadow:0 2px 8px #28342d0d}
+h2{font-size:21px;margin:0 0 5px;letter-spacing:-.4px}h3{font-size:15px;margin:0 0 12px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.span3{grid-column:span 3}.span4{grid-column:span 4}.span5{grid-column:span 5}.span6{grid-column:span 6}.span7{grid-column:span 7}.span8{grid-column:span 8}.span12{grid-column:span 12}
+.metric{font-size:27px;font-weight:750;margin:8px 0 2px}.metric-label{font-size:12px;color:var(--muted)}.metric-icon{font-size:19px}
+.progress{height:8px;background:#edf0e9;border-radius:20px;overflow:hidden;margin-top:12px}.progress>i{display:block;height:100%;background:var(--sage);border-radius:20px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted);font-size:12px}
+.pill{display:inline-flex;padding:5px 9px;border-radius:20px;background:var(--sage2);color:var(--sage);font-size:11px;font-weight:700}
+.btn{background:var(--sage);color:white;padding:10px 14px;border-radius:12px;font-size:13px;font-weight:650}.btn.light{background:var(--sage2);color:var(--sage)}.btn.ghost{background:transparent;color:var(--muted);padding:8px}.btn.danger{background:#f8e9e5;color:var(--red)}
+.field{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#fffefa;color:var(--ink);outline:none}.field:focus{border-color:#9caf9e}
+textarea.field{min-height:110px;resize:vertical}.formrow{display:flex;gap:8px;margin:12px 0}.formrow>*{min-width:0}
+.task{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.task:last-child{border-bottom:0}
+.task input{accent-color:var(--sage);width:17px;height:17px}.task .tasktext{flex:1;font-size:14px}.task.done .tasktext{text-decoration:line-through;color:#9aa19b}
+.empty{padding:20px;text-align:center;color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}.tabs button{background:#f0f1eb;color:var(--muted);padding:8px 12px;border-radius:10px;font-size:12px}.tabs button.active{background:var(--sage2);color:var(--sage);font-weight:700}
+.habit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.habit:last-child{border:0}.habitname{font-size:14px;font-weight:600}.habitdesc{font-size:11px;color:var(--muted);margin-top:3px}
+.statuses{display:flex;gap:5px}.status{width:34px;height:32px;border-radius:10px;background:#f1f1eb;color:#9aa19b;font-weight:800}.status.yes{background:#e2eee3;color:#4e8059}.status.no{background:#f8e7e2;color:#b65f52}
+.note{border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:10px}.note-title{font-weight:700;font-size:14px}.note-body{white-space:pre-wrap;font-size:13px;color:#667168;margin-top:6px}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day{background:#f4f4ee;border-radius:9px;min-height:40px;padding:7px 3px;text-align:center;font-size:11px;color:var(--muted)}.day.today{outline:2px solid var(--sage);color:var(--sage);font-weight:800}.day.done{background:#e2eee3;color:#4e8059}
+.hidden{display:none!important}.footer{text-align:center;color:#9ba29b;font-size:11px;margin-top:28px}
+@media(max-width:800px){.span3,.span4,.span5,.span6,.span7,.span8{grid-column:span 12}.app{padding:15px 13px 35px}header{align-items:flex-start}.brand h1{font-size:19px}.grid{gap:10px}.card{padding:15px}.metric{font-size:24px}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">✿</div><div><h1>365 Days of Growth</h1><div class="tag">365 days. Two friends. One journey of becoming better.</div></div></div>
+ <div class="profile">🌱 <select id="profileSelect" aria-label="Choose profile"><option value="me">My Space</option><option value="friend">Friend's Space</option></select></div>
+</header>
+<nav id="nav">
+ <button class="active" data-page="home">Overview</button><button data-page="tasks">Daily Tasks</button><button data-page="habits">Habit Tracker</button><button data-page="notebooks">Notebooks</button><button data-page="progress">My Progress</button>
+</nav>
+<main>
+<section id="home">
+ <div class="row"><div><h2 id="hello">A fresh day, a fresh start ✨</h2><p class="sub" id="todayLabel"></p></div><span class="pill">YOUR 365-DAY JOURNEY</span></div>
+ <div class="grid">
+  <div class="card span3"><div class="metric-icon">☑️</div><div class="metric" id="todayDone">0/0</div><div class="metric-label">Tasks completed today</div></div>
+  <div class="card span3"><div class="metric-icon">🌿</div><div class="metric" id="habitScore">0%</div><div class="metric-label">Today's habit success</div></div>
+  <div class="card span3"><div class="metric-icon">📔</div><div class="metric" id="noteCount">0</div><div class="metric-label">Notebook entries</div></div>
+  <div class="card span3"><div class="metric-icon">📅</div><div class="metric" id="dayNumber">Day 1</div><div class="metric-label">Of your growth year</div></div>
+  <div class="card span7"><div class="row"><h3>Today's focus</h3><button class="btn light" onclick="showPage('tasks')">Open tasks →</button></div><div id="homeTasks"></div></div>
+  <div class="card span5"><h3>A little reminder</h3><p style="font-size:16px;line-height:1.6;margin:4px 0 10px">“Small steps every day lead to big changes.”</p><div class="muted">You don't need a perfect day. Just keep showing up.</div></div>
+ </div>
+</section>
+<section id="tasks" class="hidden">
+ <h2>Daily Tasks ☀️</h2><p class="sub">Add what matters today. Your previous days stay saved.</p>
+ <div class="card">
+  <div class="row"><div><strong id="taskDateTitle">Today's list</strong><div class="muted">Choose a date to view or update its tasks.</div></div><input type="date" class="field" id="taskDate" style="max-width:160px"></div>
+  <form id="taskForm" class="formrow"><input class="field" id="taskInput" placeholder="Add a task for this day..." required><button class="btn">Add</button></form>
+  <div class="row"><span class="muted" id="taskSummary">0 completed · 0 pending</span><button class="btn ghost" id="movePending">Move pending to tomorrow</button></div>
+  <div id="taskList"></div>
+ </div>
+</section>
+<section id="habits" class="hidden">
+ <h2>Habit Tracker 🌱</h2><p class="sub">Mark each habit honestly. Blank means not recorded yet.</p>
+ <div class="card">
+  <div class="row"><div><strong>Track your habits</strong><div class="muted">Set a daily goal, then mark Yes or No.</div></div><input type="date" class="field" id="habitDate" style="max-width:160px"></div>
+  <div class="tabs"><button class="active" data-habit-tab="avoid">Habits to avoid</button><button data-habit-tab="improve">Habits to improve</button></div>
+  <form id="habitForm" class="formrow"><input class="field" id="habitInput" placeholder="Add a habit..." required><button class="btn">Add habit</button></form>
+  <div id="habitList"></div>
+  <p class="muted" style="margin-top:12px">For a goal such as screen time under 2 hours: choose Yes if you stayed under 2 hours; No if you exceeded it.</p>
+ </div>
+</section>
+<section id="notebooks" class="hidden">
+ <h2>My Notebooks 📚</h2><p class="sub">Keep your thoughts, memories and plans in their own spaces.</p>
+ <div class="tabs"><button class="active" data-book="general">General Notebook</button><button data-book="ideas">Ideas Notebook</button></div>
+ <div class="card"><div id="bookTitle"><strong>General Notebook</strong></div>
+  <form id="noteForm"><input id="noteTitle" class="field" placeholder="Entry title" required style="margin-top:12px"><textarea id="noteBody" class="field" placeholder="Write your thoughts, experiences or ideas..." required style="margin-top:8px"></textarea><div class="row" style="margin-top:8px"><span class="muted">Private to this profile on this browser</span><button class="btn">Save entry</button></div></form>
+  <div id="notesList" style="margin-top:12px"></div>
+ </div>
+</section>
+<section id="progress" class="hidden">
+ <h2>My Progress 🌼</h2><p class="sub">A simple view of the effort you have recorded.</p>
+ <div class="grid">
+  <div class="card span4"><div class="metric" id="weekTasks">0%</div><div class="metric-label">This week · task completion</div><div class="progress"><i id="weekBar"></i></div></div>
+  <div class="card span4"><div class="metric" id="monthTasks">0%</div><div class="metric-label">This month · task completion</div><div class="progress"><i id="monthBar"></i></div></div>
+  <div class="card span4"><div class="metric" id="yearTasks">0%</div><div class="metric-label">Growth year · task completion</div><div class="progress"><i id="yearBar"></i></div></div>
+  <div class="card span6"><h3>Task summary</h3><div id="taskStats" class="muted"></div></div>
+  <div class="card span6"><h3>Habit records</h3><div id="habitStats" class="muted"></div></div>
+  <div class="card span12"><div class="row"><h3>365-day calendar</h3><span class="muted">Green = at least one task completed</span></div><div class="calendar" id="calendar"></div></div>
+ </div>
+</section>
+</main>
+<div class="footer">Your journey is personal. Grow at your own pace. ✿</div>
+</div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const yearStart=new Date(new Date().getFullYear(),0,1);
+const key=()=>`growth365_${$('#profileSelect').value}`;
+let book='general',habitTab='avoid';
+const defaults={habits:{avoid:[{id:'a1',name:'Keep mobile use under 2 hours'},{id:'a2',name:'Avoid junk food'},{id:'a3',name:'Avoid unnecessary scrolling'},{id:'a4',name:'Sleep on time'}],improve:[{id:'i1',name:'Read or learn something'},{id:'i2',name:'Exercise or walk'},{id:'i3',name:'Practice communication skills'},{id:'i4',name:'Plan my day'}]},tasks:{},records:{},notes:{general:[],ideas:[]}};
+function load(){try{return {...structuredClone(defaults),...JSON.parse(localStorage.getItem(key())||'{}')}}catch(e){return structuredClone(defaults)}}
+let data=load();
+function save(){localStorage.setItem(key(),JSON.stringify(data));renderAll()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function dayTasks(date){return data.tasks[date]||(data.tasks[date]=[])}
+function showPage(page){$$('main>section').forEach(x=>x.classList.toggle('hidden',x.id!==page));$$('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='progress')renderProgress()}
+$('#nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b)showPage(b.dataset.page)});
+$('#profileSelect').addEventListener('change',()=>{data=load();renderAll()});
+$('#taskDate').value=today();$('#habitDate').value=today();
+$('#taskDate').addEventListener('change',renderTasks);$('#habitDate').addEventListener('change',renderHabits);
+$('#taskForm').addEventListener('submit',e=>{e.preventDefault();let v=$('#taskInput').value.trim();if(!v)return;dayTasks($('#taskDate').value).push({id:crypto.randomUUID(),text:v,done:false});$('#taskInput').value='';save()});
+$('#taskList').addEventListener('change',e=>{if(e.target.matches('[data-task]')){let t=dayTasks($('#taskDate').value).find(x=>x.id===e.target.dataset.task);if(t)t.done=e.target.checked;save()}});
+$('#taskList').addEventListener('click',e=>{let b=e.target.closest('[data-delete-task]');if(b){let a=dayTasks($('#taskDate').value);data.tasks[$('#taskDate').value]=a.filter(x=>x.id!==b.dataset.deleteTask);save()}});
+$('#movePending').addEventListener('click',()=>{let d=$('#taskDate').value;let next=new Date(d+'T12:00:00');next.setDate(next.getDate()+1);let nk=next.toISOString().slice(0,10);let pending=dayTasks(d).filter(t=>!t.done);if(!pending.length)return;dayTasks(nk).push(...pending.map(t=>({...t,id:crypto.randomUUID()})));save()});
+$$('[data-habit-tab]').forEach(b=>b.addEventListener('click',()=>{habitTab=b.dataset.habitTab;$$('[data-habit-tab]').forEach(x=>x.classList.toggle('active',x===b));renderHabits()}));
+$('#habitForm').addEventListener('submit',e=>{e.preventDefault();let v=$('#habitInput').value.trim();if(!v)return;data.habits[habitTab].push({id:crypto.randomUUID(),name:v});$('#habitInput').value='';save()});
+$('#habitList').addEventListener('click',e=>{let s=e.target.closest('[data-status]');if(s){let date=$('#habitDate').value,id=s.dataset.id;data.records[date]??={};data.records[date][id]=s.dataset.status;save()}let del=e.target.closest('[data-delete-habit]');if(del){data.habits[habitTab]=data.habits[habitTab].filter(h=>h.id!==del.dataset.deleteHabit);save()}});
+$$('[data-book]').forEach(b=>b.addEventListener('click',()=>{book=b.dataset.book;$$('[data-book]').forEach(x=>x.classList.toggle('active',x===b));renderNotes()}));
+$('#noteForm').addEventListener('submit',e=>{e.preventDefault();data.notes[book]??=[];data.notes[book].unshift({id:crypto.randomUUID(),title:$('#noteTitle').value.trim(),body:$('#noteBody').value.trim(),date:today()});$('#noteTitle').value='';$('#noteBody').value='';save()});
+$('#notesList').addEventListener('click',e=>{let b=e.target.closest('[data-delete-note]');if(b){data.notes[book]=data.notes[book].filter(n=>n.id!==b.dataset.deleteNote);save()}});
+function renderTasks(){let d=$('#taskDate').value||today(),a=dayTasks(d),done=a.filter(t=>t.done).length;$('#taskDateTitle').textContent=d==today()?"Today's list":`Tasks · ${d}`;$('#taskSummary').textContent=`${done} completed · ${a.length-done} pending`;$('#taskList').innerHTML=a.length?a.map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" data-task="${t.id}" ${t.done?'checked':''}><span class="tasktext">${esc(t.text)}</span><button class="btn ghost" data-delete-task="${t.id}" aria-label="Delete task">✕</button></div>`).join(''):'<div class="empty">No tasks yet. Add one small step for today.</div>'}
+function renderHabits(){let d=$('#habitDate').value||today(),arr=data.habits[habitTab]||[],rec=data.records[d]||{};$('#habitList').innerHTML=arr.length?arr.map(h=>{let st=rec[h.id]||'';return `<div class="habit"><div><div class="habitname">${esc(h.name)}</div><div class="habitdesc">${st==='yes'?'Marked successful':st==='no'?'Marked not achieved':'Not recorded'}</div></div><div class="statuses"><button class="status ${st==='yes'?'yes':''}" data-status="yes" data-id="${h.id}" title="Yes">✓</button><button class="status ${st==='no'?'no':''}" data-status="no" data-id="${h.id}" title="No">✕</button><button class="btn ghost" data-delete-habit="${h.id}" title="Remove">⋯</button></div></div>`}).join(''):'<div class="empty">No habits in this group. Add one above.</div>'}
+function renderNotes(){let arr=data.notes[book]||[];$('#bookTitle').innerHTML=`<strong>${book==='general'?'General Notebook':'Ideas Notebook'}</strong>`;$('#notesList').innerHTML=arr.length?arr.map(n=>`<div class="note"><div class="row"><div class="note-title">${esc(n.title)}</div><button class="btn ghost" data-delete-note="${n.id}">Delete</button></div><div class="muted">${n.date}</div><div class="note-body">${esc(n.body)}</div></div>`).join(''):'<div class="empty">Your pages are waiting for your words.</div>'}
+function pct(a,b){return b?Math.round(a/b*100):0}
+function renderHome(){let d=today(),a=dayTasks(d),done=a.filter(t=>t.done).length;$('#todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});$('#todayDone').textContent=`${done}/${a.length}`;let hs=[...data.habits.avoid,...data.habits.improve],r=data.records[d]||{},yes=hs.filter(h=>r[h.id]==='yes').length,recorded=hs.filter(h=>r[h.id]).length;$('#habitScore').textContent=pct(yes,recorded)+'%';$('#noteCount').textContent=[...(data.notes.general||[]),...(data.notes.ideas||[])].length;let day=Math.max(1,Math.floor((new Date(d+'T12:00:00')-yearStart)/86400000)+1);$('#dayNumber').textContent=`Day ${Math.min(365,day)}`;$('#homeTasks').innerHTML=a.length?a.slice(0,5).map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" disabled ${t.done?'checked':''}><span class="tasktext">${esc(t.text)}</span></div>`).join(''):'<div class="empty">No tasks added yet. Start with one small task.</div>'}
+function renderProgress(){let now=new Date(),startWeek=new Date(now);startWeek.setDate(now.getDate()-((now.getDay()+6)%7));startWeek.setHours(0,0,0,0);let startMonth=new Date(now.getFullYear(),now.getMonth(),1),startYear=new Date(now.getFullYear(),0,1);
+function stats(from,to){let all=Object.entries(data.tasks).filter(([d])=>{let dt=new Date(d+'T12:00:00');return dt>=from&&dt<=to}).flatMap(x=>x[1]);return {all,done:all.filter(t=>t.done).length}}
+let w=stats(startWeek,now),m=stats(startMonth,now),y=stats(startYear,now);
+[['week',w],['month',m],['year',y]].forEach(([k,s])=>{$('#'+k+'Tasks').textContent=pct(s.done,s.all.length)+'%';$('#'+k+'Bar').style.width=pct(s.done,s.all.length)+'%'});
+$('#taskStats').textContent=`All recorded tasks: ${y.all.length} · Completed: ${y.done} · Pending: ${y.all.length-y.done}`;
+let recs=Object.values(data.records),yes=0,no=0;recs.forEach(r=>Object.values(r).forEach(v=>{if(v==='yes')yes++;if(v==='no')no++}));$('#habitStats').textContent=`Successful marks: ${yes} · Missed-goal marks: ${no} · Not recorded entries are left blank.`;
+let cal=$('#calendar');cal.innerHTML='';let total=new Date(now.getFullYear(),11,31).getDate()+(new Date(now.getFullYear(),11,31).getMonth()?0:0);let days=Math.floor((new Date(now.getFullYear()+1,0,1)-startYear)/86400000);for(let i=0;i<days;i++){let dt=new Date(now.getFullYear(),0,1+i),k=dt.toISOString().slice(0,10),a=data.tasks[k]||[],el=document.createElement('div');el.className='day'+(a.some(t=>t.done)?' done':'')+(k===today()?' today':'');el.textContent=dt.getDate()+'/'+(dt.getMonth()+1);el.title=k+': '+a.filter(t=>t.done).length+' completed';cal.appendChild(el)}}
+function renderAll(){renderHome();renderTasks();renderHabits();renderNotes();if(!$('#progress').classList.contains('hidden'))renderProgress()}
+renderAll();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(console.error));
+}
+</script>
+</body></html>
