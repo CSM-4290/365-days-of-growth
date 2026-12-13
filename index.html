@@ -45,11 +45,11 @@ textarea.field{min-height:110px;resize:vertical}.formrow{display:flex;gap:8px;ma
 <body>
 <div class="app">
 <header>
- <div class="brand"><div class="logo">✿</div><div><h1>365 Days of Growth</h1><div class="tag">365 days. Two friends. One journey of becoming better.</div></div></div>
- <div class="profile">🌱 <select id="profileSelect" aria-label="Choose profile"><option value="me">My Space</option><option value="friend">Friend's Space</option></select></div>
+ <div class="brand"><div class="logo">✿</div><div><h1>365 Days of Growth</h1><div class="tag">365 days. Four spaces. One journey of becoming better.</div></div></div>
+ <div class="profile">🌱 <select id="profileSelect" aria-label="Choose profile"><option value="me">My Space</option><option value="friend">Friend 1 Space</option><option value="friend2">Friend 2 Space</option><option value="friend3">Friend 3 Space</option></select></div>
 </header>
 <nav id="nav">
- <button class="active" data-page="home">Overview</button><button data-page="tasks">Daily Tasks</button><button data-page="habits">Habit Tracker</button><button data-page="notebooks">Notebooks</button><button data-page="progress">My Progress</button>
+ <button class="active" data-page="home">Overview</button><button data-page="tasks">Daily Tasks</button><button data-page="habits">Habit Tracker</button><button data-page="notebooks">Notebooks</button><button data-page="progress">My Progress</button><button data-page="skills">Skill Development</button><button data-page="yearly">Yearly Plans</button>
 </nav>
 <main>
 <section id="home">
@@ -101,6 +101,20 @@ textarea.field{min-height:110px;resize:vertical}.formrow{display:flex;gap:8px;ma
   <div class="card span12"><div class="row"><h3>365-day calendar</h3><span class="muted">Green = at least one task completed</span></div><div class="calendar" id="calendar"></div></div>
  </div>
 </section>
+
+<section id="skills" class="hidden">
+ <h2>Skill Development 🌱</h2><p class="sub">Create a short-term skill goal, choose its dates and record your practice each day.</p>
+ <div class="card"><h3>Add a skill</h3><form id="skillForm" class="formrow">
+ <input class="field" id="skillName" placeholder="Example: English speaking" required>
+ <input class="field" id="skillStart" type="date" required><input class="field" id="skillEnd" type="date" required><button class="btn">Add skill</button></form>
+ <div class="muted">Choose any duration. Record daily practice and what you learned.</div></div><div id="skillList" style="margin-top:14px"></div>
+</section>
+<section id="yearly" class="hidden">
+ <h2>Yearly Learning Plans 📚</h2><p class="sub">Track your learning goals throughout the year, one day at a time.</p>
+ <div class="card"><div class="row"><div><strong id="yearlyHeading">Your yearly goals</strong><div class="muted">Mark each goal as studied, not studied, or not updated.</div></div><input id="planDate" class="field" type="date" style="max-width:170px"></div>
+ <form id="yearGoalForm" class="formrow"><input class="field" id="yearGoalName" placeholder="Add your own yearly goal..." required><button class="btn">Add goal</button></form><div id="yearGoalList"></div></div>
+ <div id="yearlySummary" class="grid" style="margin-top:14px"></div>
+</section>
 </main>
 <div class="footer">Your journey is personal. Grow at your own pace. ✿</div>
 </div>
@@ -110,8 +124,8 @@ const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMon
 const yearStart=new Date(new Date().getFullYear(),0,1);
 const key=()=>`growth365_${$('#profileSelect').value}`;
 let book='general',habitTab='avoid';
-const defaults={habits:{avoid:[{id:'a1',name:'Keep mobile use under 2 hours'},{id:'a2',name:'Avoid junk food'},{id:'a3',name:'Avoid unnecessary scrolling'},{id:'a4',name:'Sleep on time'}],improve:[{id:'i1',name:'Read or learn something'},{id:'i2',name:'Exercise or walk'},{id:'i3',name:'Practice communication skills'},{id:'i4',name:'Plan my day'}]},tasks:{},records:{},notes:{general:[],ideas:[]}};
-function load(){try{return {...structuredClone(defaults),...JSON.parse(localStorage.getItem(key())||'{}')}}catch(e){return structuredClone(defaults)}}
+const defaults={habits:{avoid:[{id:'a1',name:'Keep mobile use under 2 hours'},{id:'a2',name:'Avoid junk food'},{id:'a3',name:'Avoid unnecessary scrolling'},{id:'a4',name:'Sleep on time'}],improve:[{id:'i1',name:'Read or learn something'},{id:'i2',name:'Exercise or walk'},{id:'i3',name:'Practice communication skills'},{id:'i4',name:'Plan my day'}]},tasks:{},records:{},notes:{general:[],ideas:[]},skills:[],yearlyGoals:[]};
+function load(){try{let saved=JSON.parse(localStorage.getItem(key())||'{}');let out={...structuredClone(defaults),...saved};out.habits=saved.habits||structuredClone(defaults.habits);out.notes=saved.notes||{general:[],ideas:[]};out.skills=saved.skills||[];out.yearlyGoals=saved.yearlyGoals||[];if($('#profileSelect').value==='me'&&!Object.prototype.hasOwnProperty.call(saved,'yearlyGoals'))out.yearlyGoals=[{id:'py',name:'Python',year:2027,records:{}},{id:'ja',name:'Java',year:2027,records:{}},{id:'ssc',name:'SSC Preparation',year:2027,records:{}}];return out}catch(e){let out=structuredClone(defaults);if($('#profileSelect').value==='me')out.yearlyGoals=[{id:'py',name:'Python',year:2027,records:{}},{id:'ja',name:'Java',year:2027,records:{}},{id:'ssc',name:'SSC Preparation',year:2027,records:{}}];return out}}
 let data=load();
 function save(){localStorage.setItem(key(),JSON.stringify(data));renderAll()}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -131,6 +145,15 @@ $('#habitList').addEventListener('click',e=>{let s=e.target.closest('[data-statu
 $$('[data-book]').forEach(b=>b.addEventListener('click',()=>{book=b.dataset.book;$$('[data-book]').forEach(x=>x.classList.toggle('active',x===b));renderNotes()}));
 $('#noteForm').addEventListener('submit',e=>{e.preventDefault();data.notes[book]??=[];data.notes[book].unshift({id:crypto.randomUUID(),title:$('#noteTitle').value.trim(),body:$('#noteBody').value.trim(),date:today()});$('#noteTitle').value='';$('#noteBody').value='';save()});
 $('#notesList').addEventListener('click',e=>{let b=e.target.closest('[data-delete-note]');if(b){data.notes[book]=data.notes[book].filter(n=>n.id!==b.dataset.deleteNote);save()}});
+$('#skillForm').addEventListener('submit',e=>{e.preventDefault();let name=$('#skillName').value.trim(),start=$('#skillStart').value,end=$('#skillEnd').value;if(!name||!start||!end||end<start){alert('Please enter a valid skill name and date range.');return;}data.skills.push({id:crypto.randomUUID(),name,start,end,records:{}});$('#skillName').value='';save()});
+$('#skillList').addEventListener('click',e=>{let b=e.target.closest('[data-delete-skill]');if(b){data.skills=data.skills.filter(x=>x.id!==b.dataset.deleteSkill);save()}});
+$('#skillList').addEventListener('change',e=>{if(e.target.matches('[data-skill-status]')){let item=data.skills.find(x=>x.id===e.target.dataset.skillStatus),d=e.target.dataset.date;if(item){item.records[d]??={};item.records[d].status=e.target.value;save()}}});
+$('#skillList').addEventListener('input',e=>{if(e.target.matches('[data-skill-note]')){let item=data.skills.find(x=>x.id===e.target.dataset.skillNote);if(item){let d=e.target.dataset.date;item.records[d]??={};item.records[d].note=e.target.value;localStorage.setItem(key(),JSON.stringify(data))}}});
+$('#yearGoalForm').addEventListener('submit',e=>{e.preventDefault();let name=$('#yearGoalName').value.trim();if(!name)return;data.yearlyGoals.push({id:crypto.randomUUID(),name,year:Number(($('#planDate').value||today()).slice(0,4)),records:{}});$('#yearGoalName').value='';save()});
+$('#yearGoalList').addEventListener('change',e=>{if(e.target.matches('[data-year-status]')){let g=data.yearlyGoals.find(x=>x.id===e.target.dataset.yearStatus),d=e.target.dataset.date;if(g){g.records??={};g.records[d]=e.target.value;save()}}});
+$('#yearGoalList').addEventListener('click',e=>{let b=e.target.closest('[data-delete-goal]');if(b){data.yearlyGoals=data.yearlyGoals.filter(x=>x.id!==b.dataset.deleteGoal);save()}});
+$('#planDate').value='2027-01-01';$('#planDate').addEventListener('change',renderYearly);
+
 function renderTasks(){let d=$('#taskDate').value||today(),a=dayTasks(d),done=a.filter(t=>t.done).length;$('#taskDateTitle').textContent=d==today()?"Today's list":`Tasks · ${d}`;$('#taskSummary').textContent=`${done} completed · ${a.length-done} pending`;$('#taskList').innerHTML=a.length?a.map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" data-task="${t.id}" ${t.done?'checked':''}><span class="tasktext">${esc(t.text)}</span><button class="btn ghost" data-delete-task="${t.id}" aria-label="Delete task">✕</button></div>`).join(''):'<div class="empty">No tasks yet. Add one small step for today.</div>'}
 function renderHabits(){let d=$('#habitDate').value||today(),arr=data.habits[habitTab]||[],rec=data.records[d]||{};$('#habitList').innerHTML=arr.length?arr.map(h=>{let st=rec[h.id]||'';return `<div class="habit"><div><div class="habitname">${esc(h.name)}</div><div class="habitdesc">${st==='yes'?'Marked successful':st==='no'?'Marked not achieved':'Not recorded'}</div></div><div class="statuses"><button class="status ${st==='yes'?'yes':''}" data-status="yes" data-id="${h.id}" title="Yes">✓</button><button class="status ${st==='no'?'no':''}" data-status="no" data-id="${h.id}" title="No">✕</button><button class="btn ghost" data-delete-habit="${h.id}" title="Remove">⋯</button></div></div>`}).join(''):'<div class="empty">No habits in this group. Add one above.</div>'}
 function renderNotes(){let arr=data.notes[book]||[];$('#bookTitle').innerHTML=`<strong>${book==='general'?'General Notebook':'Ideas Notebook'}</strong>`;$('#notesList').innerHTML=arr.length?arr.map(n=>`<div class="note"><div class="row"><div class="note-title">${esc(n.title)}</div><button class="btn ghost" data-delete-note="${n.id}">Delete</button></div><div class="muted">${n.date}</div><div class="note-body">${esc(n.body)}</div></div>`).join(''):'<div class="empty">Your pages are waiting for your words.</div>'}
@@ -143,7 +166,21 @@ let w=stats(startWeek,now),m=stats(startMonth,now),y=stats(startYear,now);
 $('#taskStats').textContent=`All recorded tasks: ${y.all.length} · Completed: ${y.done} · Pending: ${y.all.length-y.done}`;
 let recs=Object.values(data.records),yes=0,no=0;recs.forEach(r=>Object.values(r).forEach(v=>{if(v==='yes')yes++;if(v==='no')no++}));$('#habitStats').textContent=`Successful marks: ${yes} · Missed-goal marks: ${no} · Not recorded entries are left blank.`;
 let cal=$('#calendar');cal.innerHTML='';let total=new Date(now.getFullYear(),11,31).getDate()+(new Date(now.getFullYear(),11,31).getMonth()?0:0);let days=Math.floor((new Date(now.getFullYear()+1,0,1)-startYear)/86400000);for(let i=0;i<days;i++){let dt=new Date(now.getFullYear(),0,1+i),k=dt.toISOString().slice(0,10),a=data.tasks[k]||[],el=document.createElement('div');el.className='day'+(a.some(t=>t.done)?' done':'')+(k===today()?' today':'');el.textContent=dt.getDate()+'/'+(dt.getMonth()+1);el.title=k+': '+a.filter(t=>t.done).length+' completed';cal.appendChild(el)}}
-function renderAll(){renderHome();renderTasks();renderHabits();renderNotes();if(!$('#progress').classList.contains('hidden'))renderProgress()}
+
+function renderSkills(){
+ let box=$('#skillList');if(!data.skills.length){box.innerHTML='<div class="card empty">No skills added yet. Add your first short-term goal above.</div>';return;}
+ box.innerHTML=data.skills.map(sk=>{let d=sk.selectedDate||today(),rec=sk.records||{},done=Object.values(rec).filter(x=>x.status==='yes').length,total=Object.keys(rec).length,planned=Math.max(1,Math.ceil((new Date(sk.end+'T12:00:00')-new Date(sk.start+'T12:00:00'))/86400000)+1),progress=pct(done,planned),r=rec[d]||{};
+ return `<div class="card" style="margin-bottom:12px"><div class="row"><div><h3>${esc(sk.name)}</h3><div class="muted">${sk.start} to ${sk.end} · ${done} practice days</div></div><button class="btn danger" data-delete-skill="${sk.id}">Delete</button></div><div class="progress"><i style="width:${Math.min(100,progress)}%"></i></div><div class="muted" style="margin-top:6px">${Math.min(100,progress)}% of planned days practiced · ${total} days updated</div><div class="formrow"><input class="field" type="date" value="${d}" min="${sk.start}" max="${sk.end}" onchange="setSkillDate('${sk.id}',this.value)"><select class="field" data-skill-status="${sk.id}" data-date="${d}"><option value="">Not updated</option><option value="yes" ${r.status==='yes'?'selected':''}>Practiced / learned</option><option value="no" ${r.status==='no'?'selected':''}>Did not practice</option></select></div><textarea class="field" data-skill-note="${sk.id}" data-date="${d}" placeholder="What did you learn today?">${esc(r.note||'')}</textarea></div>`}).join('');
+}
+function setSkillDate(id,date){let sk=data.skills.find(x=>x.id===id);if(sk){sk.selectedDate=date;renderSkills()}}
+function renderYearly(){
+ let date=$('#planDate').value||today(),year=Number(date.slice(0,4));$('#yearlyHeading').textContent=`Yearly goals · ${year}`;
+ let goals=data.yearlyGoals||[];
+ $('#yearGoalList').innerHTML=goals.length?goals.map(g=>{g.records??={};let st=g.records[date]||'';return `<div class="habit"><div><div class="habitname">${esc(g.name)}</div><div class="habitdesc">${g.year||year} learning goal</div></div><div class="statuses"><select class="field" style="width:155px" data-year-status="${g.id}" data-date="${date}"><option value="">Not updated</option><option value="yes" ${st==='yes'?'selected':''}>Studied</option><option value="no" ${st==='no'?'selected':''}>Not studied</option></select><button class="btn ghost" data-delete-goal="${g.id}">✕</button></div></div>`}).join(''):'<div class="empty">No yearly goals yet. Add one above.</div>';
+ $('#yearlySummary').innerHTML=goals.map(g=>{let yr=g.year||year,completed=Object.entries(g.records||{}).filter(([d,v])=>d.startsWith(String(yr))&&v==='yes').length,elapsed=Math.max(1,Math.min(365,Math.floor((Math.min(Date.now(),new Date(yr+1,0,1).getTime()-1)-new Date(yr,0,1).getTime())/86400000)+1)),rate=pct(completed,elapsed);return `<div class="card span4"><h3>${esc(g.name)}</h3><div class="metric">${rate}%</div><div class="metric-label">${completed} days studied · year-to-date</div><div class="progress"><i style="width:${rate}%"></i></div></div>`}).join('');
+}
+
+function renderAll(){renderHome();renderTasks();renderHabits();renderNotes();renderSkills();renderYearly();if(!$('#progress').classList.contains('hidden'))renderProgress()}
 renderAll();
 </script>
 <script>
